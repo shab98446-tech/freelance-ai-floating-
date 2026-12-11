@@ -46,3 +46,9 @@ jobs:
           name: Freelance AI Floating v1.0.${{ github.run_number }}
           files: app/build/outputs/apk/debug/app-debug.apk
           
+      - name: Unpack project zip
+        run: |
+          for z in *.zip; do
+            [ -f "$z" ] && unzip -o "$z"
+          done
+          
